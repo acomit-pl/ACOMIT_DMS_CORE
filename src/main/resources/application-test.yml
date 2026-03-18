@@ -1,0 +1,38 @@
+base-url: ${DMS_BASE_URL}
+
+spring:
+  datasource:
+    url: ${POSTGRES_URL}/${CORE_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          #jwk-set-uri: https://pentagon-dms.acomit.pl/auth/realms/web-dms/protocol/openid-connect/certs
+          issuer-uri: ${KEYCLOAK_ISSUER_URI}/realms/web-dms
+          #jwk-set-uri: http://host.docker.internal:8080/realms/web-dms/protocol/openid-connect/certs
+
+
+api-key: ${API_KEY}
+
+logging:
+  level:
+    org:
+      springframework:
+        security: TRACE
+        web: DEBUG
+
+keycloak:
+  test-server-url: ${KEYCLOAK_TEST_SERVER_URL}
+  server-url: ${KEYCLOAK_SERVER_URL}
+  realm: ${KEYCLOAK_REALM}
+  username: ${KEYCLOAK_USERNAME}
+  password: ${KEYCLOAK_PASSWORD}
+  client-id: ${KEYCLOAK_CLIENT_ID}
+  client-secret: ${KEYCLOAK_CLIENT_SECRET}
+
+cors:
+  origins: ${JWK_SET_URI}
+  path: /**
+  methods: GET,POST,PUT,DELETE,OPTIONS

@@ -1,3 +1,56 @@
 spring:
   application:
     name: core
+  profiles:
+    active: @activatedProperties@
+    serialization:
+      fail-on-empty-beans: false
+  datasource:
+    hikari:
+      minimum-idle: 20
+      initialization-fail-timeout: -1
+      connection-timeout: 20000
+      idle-timeout: 30000
+      maximum-pool-size: 50
+      max-lifetime: 1800000
+    continue-on-error: true
+  jpa:
+    hibernate:
+      generate-ddl: true
+      ddl-auto: update
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      jdbc:
+        time_zone: Europe/Warsaw
+    properties:
+      hibernate:
+        default_schema: configuration
+        jdbc:
+          time_zone: Europe/Warsaw
+        integration:
+          envers: true
+        envers:
+          revision_field_name: rev
+          revision_type_field_name: revtype
+          revision_on_collection_change: true
+          revision_table_name: revinfo
+    open-in-view: false
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+server:
+  port: 8006
+  servlet:
+    context-path: /core
+
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        http:
+#          codec:
+#            multi-part: DEBUG
+#        web: DEBUG
